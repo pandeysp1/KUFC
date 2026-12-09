@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaizen United FC | Premier Football Academy in PCMC</title>
+    <meta name="description" content="Kaizen United Football Club: PCMC's premier player development academy. 5/6/7-a-side specialists for all age groups. Believe & Achieve.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        kaizen: {
+                            dark: '#0a0a0a',
+                            card: '#121212',
+                            accent: '#10b981', // Emerald green for growth/pitch
+                            accentHover: '#059669',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(10,10,10,0.3), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=2560&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md bg-kaizen-dark/80 border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="h-8 w-8 text-kaizen-accent"></i>
+                    <span class="font-display font-bold text-xl tracking-tight">KAIZEN <span class="text-kaizen-accent">UNITED</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#method" class="hover:text-kaizen-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">The Method</a>
+                        <a href="#pathway" class="hover:text-kaizen-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Academy</a>
+                        <a href="#trophies" class="hover:text-kaizen-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Trophy Room</a>
+                        <a href="#contact" class="bg-kaizen-accent hover:bg-kaizen-accentHover text-black font-bold px-5 py-2.5 rounded-full transition-all transform hover:scale-105 text-sm">Book a Trial</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-kaizen-card border-b border-white/10" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#method" class="text-gray-300 hover:text-kaizen-accent block px-3 py-2 rounded-md text-base font-medium">The Method</a>
+                <a href="#pathway" class="text-gray-300 hover:text-kaizen-accent block px-3 py-2 rounded-md text-base font-medium">Academy</a>
+                <a href="#trophies" class="text-gray-300 hover:text-kaizen-accent block px-3 py-2 rounded-md text-base font-medium">Trophy Room</a>
+                <a href="#contact" class="text-kaizen-accent font-bold block px-3 py-2 rounded-md text-base">Book a Trial</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center hero-bg">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 animate-fade-in-up">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-kaizen-accent opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-kaizen-accent"></span>
+                </span>
+                <span class="text-sm font-medium text-gray-300 tracking-wide">PCMC'S PREMIER PLAYER DEVELOPMENT ACADEMY</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.1s;">
+                NEVER THE BEST.<br>
+                <span class="gradient-text">JUST BETTER THAN YESTERDAY.</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+                Elite coaching, data-driven training, and a proven pathway to professional football. Specializing in 5, 6, and 7-a-side development for all age groups.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.3s;">
+                <a href="#contact" class="bg-kaizen-accent hover:bg-kaizen-accentHover text-black font-bold px-8 py-4 rounded-full text-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    Book a Trial Session <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                </a>
+                <a href="https://www.instagram.com/__kaizenutd__" target="_blank" class="bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold px-8 py-4 rounded-full text-lg transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="instagram" class="h-5 w-5"></i> Watch Our Story
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="h-8 w-8 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- Live Stats Bar -->
+    <section class="border-y border-white/10 bg-kaizen-card py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-kaizen-accent counter" data-target="4">0</div>
+                    <div class="text-sm text-gray-400 mt-2 uppercase tracking-wider">Major Titles (25-26)</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white counter" data-target="100">0</div>
+                    <div class="text-sm text-gray-400 mt-2 uppercase tracking-wider">% Commitment to Growth</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white">U8 - U18</div>
+                    <div class="text-sm text-gray-400 mt-2 uppercase tracking-wider">All Age Groups</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-kaizen-accent">5/6/7</div>
+                    <div class="text-sm text-gray-400 mt-2 uppercase tracking-wider">A-Side Specialists</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Kaizen Method -->
+    <section id="method" class="py-24 bg-kaizen-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">THE KAIZEN METHOD</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">We don't just teach football. We engineer a mindset of continuous, compounding improvement.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-kaizen-card border border-white/5 p-8 rounded-2xl hover:border-kaizen-accent/50 transition-all duration-300 group reveal">
+                    <div class="h-12 w-12 bg-kaizen-accent/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-kaizen-accent/20 transition-colors">
+                        <i data-lucide="target" class="h-6 w-6 text-kaizen-accent"></i>
+                    </div>
+                    <div class="text-kaizen-accent font-mono text-sm mb-2">01 / THE TRAINING</div>
+                    <h3 class="text-xl font-bold mb-3">Technical Mastery</h3>
+                    <p class="text-gray-400 leading-relaxed">Fast-paced, high-repetition sessions tailored for the speed of 5/6/7-a-side football. We develop quick decision-making, tight-space control, and tactical intelligence.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-kaizen-card border border-white/5 p-8 rounded-2xl hover:border-kaizen-accent/50 transition-all duration-300 group reveal" style="transition-delay: 0.1s;">
+                    <div class="h-12 w-12 bg-kaizen-accent/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-kaizen-accent/20 transition-colors">
+                        <i data-lucide="brain" class="h-6 w-6 text-kaizen-accent"></i>
+                    </div>
+                    <div class="text-kaizen-accent font-mono text-sm mb-2">02 / THE MINDSET</div>
+                    <h3 class="text-xl font-bold mb-3">Holistic Growth</h3>
+                    <p class="text-gray-400 leading-relaxed">Football is more than the pitch. We instill discipline, teamwork, and mental resilience. "Believe & Achieve" isn't just a motto; it's our daily standard.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-kaizen-card border border-white/5 p-8 rounded-2xl hover:border-kaizen-accent/50 transition-all duration-300 group reveal" style="transition-delay: 0.2s;">
+                    <div class="h-12 w-12 bg-kaizen-accent/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-kaizen-accent/20 transition-colors">
+                        <i data-lucide="trending-up" class="h-6 w-6 text-kaizen-accent"></i>
+                    </div>
+                    <div class="text-kaizen-accent font-mono text-sm mb-2">03 / THE PATHWAY</div>
+                    <h3 class="text-xl font-bold mb-3">Proven Progression</h3>
+                    <p class="text-gray-400 leading-relaxed">From local PCMC pitches to premier league podiums. Our structured age-group programs ensure every player is challenged and prepared for the next level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trophy Room / Social Proof -->
+    <section id="trophies" class="py-24 bg-kaizen-card border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">BUILT TO WIN.</h2>
+                    <p class="text-gray-400 max-w-xl">Recent silverware from our relentless pursuit of excellence.</p>
+                </div>
+                <a href="https://www.instagram.com/__kaizenutd__" target="_blank" class="hidden md:flex items-center gap-2 text-kaizen-accent hover:text-white transition-colors mt-4 md:mt-0">
+                    View all highlights on Instagram <i data-lucide="external-link" class="h-4 w-4"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Trophy 1 -->
+                <div class="bg-kaizen-dark p-6 rounded-xl border border-white/5 reveal">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h4 class="font-bold text-lg mb-1">Crusaders Premier League</h4>
+                    <p class="text-kaizen-accent text-sm font-semibold mb-2">CHAMPIONS</p>
+                    <p class="text-gray-500 text-sm">Two months of relentless hard work, sweat, and passion.</p>
+                </div>
+                <!-- Trophy 2 -->
+                <div class="bg-kaizen-dark p-6 rounded-xl border border-white/5 reveal" style="transition-delay: 0.1s;">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h4 class="font-bold text-lg mb-1">Future Six Tournament</h4>
+                    <p class="text-kaizen-accent text-sm font-semibold mb-2">U13 CHAMPIONS</p>
+                    <p class="text-gray-500 text-sm">Dominating the youth category with standout individual performances.</p>
+                </div>
+                <!-- Trophy 3 -->
+                <div class="bg-kaizen-dark p-6 rounded-xl border border-white/5 reveal" style="transition-delay: 0.2s;">
+                    <div class="text-3xl mb-4">🥈</div>
+                    <h4 class="font-bold text-lg mb-1">Chaos Cup 2026</h4>
+                    <p class="text-kaizen-accent text-sm font-semibold mb-2">RUNNERS-UP</p>
+                    <p class="text-gray-500 text-sm">A month full of hard work, dedication, and fight from the boys.</p>
+                </div>
+                <!-- Trophy 4 -->
+                <div class="bg-kaizen-dark p-6 rounded-xl border border-white/5 reveal" style="transition-delay: 0.3s;">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h4 class="font-bold text-lg mb-1">Elite 5s</h4>
+                    <p class="text-kaizen-accent text-sm font-semibold mb-2">CHAMPIONS</p>
+                    <p class="text-gray-500 text-sm">Proving our specialization in fast-paced, small-sided football.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academy Pathway -->
+    <section id="pathway" class="py-24 bg-kaizen-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">START YOUR JOURNEY</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Whether taking your first steps on the pitch or refining your game for elite competition, there is a place for you at Kaizen United.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative group overflow-hidden rounded-2xl border border-white/10 bg-kaizen-card reveal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?q=80&w=800&auto=format&fit=crop" alt="Junior Football" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
+                        <div class="text-kaizen-accent font-mono text-sm mb-1">AGES 8 - 12</div>
+                        <h3 class="text-2xl font-bold mb-2">Junior Development</h3>
+                        <p class="text-gray-300 text-sm mb-4">Focus on fundamentals, falling in love with the game, and basic tactical awareness in a fun, encouraging environment.</p>
+                        <a href="#contact" class="inline-flex items-center text-white font-semibold hover:text-kaizen-accent transition-colors">Learn More <i data-lucide="arrow-right" class="h-4 w-4 ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden rounded-2xl border border-kaizen-accent/30 bg-kaizen-card reveal" style="transition-delay: 0.1s;">
+                    <div class="absolute top-4 right-4 z-20 bg-kaizen-accent text-black text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=800&auto=format&fit=crop" alt="Youth Elite Football" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
+                        <div class="text-kaizen-accent font-mono text-sm mb-1">AGES 13 - 17</div>
+                        <h3 class="text-2xl font-bold mb-2">Youth Elite</h3>
+                        <p class="text-gray-300 text-sm mb-4">Advanced tactical training, physical conditioning, video analysis, and competitive league preparation for serious players.</p>
+                        <a href="#contact" class="inline-flex items-center text-white font-semibold hover:text-kaizen-accent transition-colors">Learn More <i data-lucide="arrow-right" class="h-4 w-4 ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden rounded-2xl border border-white/10 bg-kaizen-card reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=800&auto=format&fit=crop" alt="Senior Trials" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
+                        <div class="text-kaizen-accent font-mono text-sm mb-1">OPEN AGE</div>
+                        <h3 class="text-2xl font-bold mb-2">Senior / Open Trials</h3>
+                        <p class="text-gray-300 text-sm mb-4">Showcase your skills. Our scouts are always looking for the next standout talent to join our senior competitive squads.</p>
+                        <a href="#contact" class="inline-flex items-center text-white font-semibold hover:text-kaizen-accent transition-colors">Learn More <i data-lucide="arrow-right" class="h-4 w-4 ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Values -->
+    <section class="py-24 bg-kaizen-card border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal">
+            <i data-lucide="quote" class="h-12 w-12 text-kaizen-accent/30 mx-auto mb-6"></i>
+            <blockquote class="font-display text-2xl md:text-4xl font-medium leading-tight mb-8">
+                "Let kindness be our strength, unity our spirit, and humanity our purpose. <span class="text-kaizen-accent">Believe and Achieve.</span> All glory to God."
+            </blockquote>
+            <div class="flex items-center justify-center gap-4">
+                <div class="h-px w-12 bg-white/20"></div>
+                <p class="text-gray-400 font-semibold tracking-widest uppercase text-sm">The Kaizen United Family</p>
+                <div class="h-px w-12 bg-white/20"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 bg-kaizen-dark relative overflow-hidden">
+        <!-- Background glow effect -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-kaizen-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">READY TO BECOME <br><span class="gradient-text">BETTER THAN YESTERDAY?</span></h2>
+            <p class="text-gray-400 text-lg mb-10">Spaces in our academy are limited to ensure high-quality, personalized coaching. Send us a message to book your trial assessment or request our academy handbook.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/919999999999?text=Hi%20Kaizen%20United!%20I'm%20interested%20i
